@@ -13,7 +13,7 @@
 | 页面路径 | 可以体验的内容 |
 | --- | --- |
 | `index.html#about` | 阅读个人介绍，移动指针体验光影和浮岛视角变化，点击第三张卡片进入 3D 场景 |
-| `index.html#skills` | 从九张技术卡片进入对应的实践详情 |
+| `index.html#skills` | 从十张技术卡片进入对应的实践详情 |
 | `index.html#work` | 查看《手工星球》和沐春芽的项目经历 |
 | `index.html#library` | 切换新闻、公告和活动，体验资讯卡片和分页器 |
 | `index.html#resources` | 前往官网、爆料站、TapTap 和哔哩哔哩游戏中心 |
@@ -39,6 +39,7 @@
 | --- | --- | --- |
 | 架构与工程化 | `skills.html#architecture` | 用资讯模块说明 React、Module Federation 的模块边界、渐进迁移和 CI/CD 发布检查 |
 | AI 辅助研发 | `skills.html#ai` | 结合 ChatGPT 和内部 RAG 业务知识库，从复现分页问题到设计回归用例 |
+| API 文档与知识库 | [查看三代方案](https://makejun168.github.io/ProjectB/skills.html#api) | 从 Swagger 自动同步接口定义，到 VitePress 业务文档站，再到 Docmost AI 检索问答 |
 | Vue | `skills.html#vue` | 使用响应式状态和计算属性同步栏目、页码与列表 |
 | React | `skills.html#react` | 通过父组件协调导航、列表与分页器的数据流 |
 | UI 组件库 | `skills.html#library` | 查看组件输入、事件与响应式布局，并跳转至交互演示 |

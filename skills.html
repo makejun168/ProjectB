@@ -19,6 +19,7 @@
     <nav aria-label="技术主题">
       <a href="#architecture">架构与工程化</a>
       <a href="#ai">AI 辅助研发</a>
+      <a href="#api">API 知识库</a>
       <a href="#vue">Vue</a>
       <a href="#react">React</a>
       <a href="#library">UI 组件库</a>
@@ -27,6 +28,33 @@
       <a href="#charts">2D 交互</a>
       <a href="#scene">3D 交互</a>
     </nav>
+    <article data-topic="api" hidden>
+      <h1>后端 API 文档与知识库</h1>
+      <p>我负责公司内部 API 文档平台的持续建设，服务前端、后端和测试团队。三次迭代分别解决了三个问题：接口定义能否跟上代码变化、业务规则能否和接口一起查阅，以及对接时能否快速找到答案。</p>
+      <ol class="api-stages">
+        <li>
+          <strong>Swagger · OpenAPI</strong>
+          <h2>让文档随服务部署同步更新</h2>
+          <p>手写文档常常落后于代码，联调时需要反复确认字段。我用 Swagger 搭建文档服务，通过后端代码注解自动生成符合 OpenAPI 规范的接口定义。服务部署时同步发布文档，前端和测试人员可以查到当前版本的接口路径、请求参数、响应结构和状态码。</p>
+        </li>
+        <li>
+          <strong>VitePress · Vite + Vue</strong>
+          <h2>把接口放回业务流程中</h2>
+          <p>模块增多后，单看字段定义很难判断接口的调用顺序和适用条件。我将文档迁移到 VitePress，用 Markdown 补充流程图、对接案例、注意事项和排错记录。通过侧边栏和版本分类，团队可以在同一站点查阅接口、业务说明和开发规范，并以静态页面快速发布更新。</p>
+        </li>
+        <li>
+          <strong>Docmost · AI 知识库</strong>
+          <h2>让开发者可以直接提问</h2>
+          <p>随着资料积累，一次对接往往需要翻阅多份文档。我将历史 OpenAPI 定义、业务对接文档和开发手册导入 Docmost。借助平台的 AI 能力，开发者可以结合文档上下文检索接口、理解调用方案、核对参数约束，并生成对接示例。</p>
+        </li>
+      </ol>
+      <h2>一次接口对接，三类信息</h2>
+      <p>以查询游戏角色为例，接口定义说明需要传哪些字段，业务文档解释同一账号跨区服时如何选择角色。开发者还可以向知识库提出更具体的问题。</p>
+      <blockquote>同一账号在两个区服都有角色，怎样查询指定区服的角色？请根据当前版本的文档列出必填参数、校验规则和请求示例，并指出区服与角色不匹配时应检查什么。</blockquote>
+      <h2>协作成果</h2>
+      <p>接口变更随部署同步，减少了前后端因文档过期而反复确认字段的情况。业务规则和排错经验有了统一入口，测试人员更容易核对参数边界，新成员也能借助已有案例和 AI 问答完成首次对接，降低了跨团队咨询成本。</p>
+      <a class="next-topic" href="#ai">继续了解 ChatGPT 辅助研发 →</a>
+    </article>
     <article data-topic="architecture">
       <div class="cover">
         <div>

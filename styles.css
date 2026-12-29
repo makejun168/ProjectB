@@ -87,6 +87,26 @@ h2 { font-size: 28px; margin-bottom: 22px; }
 .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .skills a, .project { border: 1px solid var(--line); border-radius: 16px; padding: clamp(18px, 2vw, 30px); }
 .skills a { gap: 14px; padding: 22px 18px; }
+.skills .api-card {
+  grid-column: 1 / -1;
+  background: linear-gradient(110deg, #f4f6ff, #edf8ff);
+  border-color: #d4defa;
+}
+.api-card .demo-icon {
+  background: #344dcc;
+  color: white;
+  font: 700 19px monospace;
+}
+.api-stack { margin-left: auto; font-size: 14px; font-weight: 600; color: #2943b4; }
+.skills .api-card::after { margin-left: 6px; }
+@media (max-width: 950px) {
+  .skills .api-card { display: grid; grid-template-columns: auto 1fr; padding-right: 34px; }
+  .api-stack { grid-column: 2; margin: 0; }
+}
+@media (max-width: 540px) {
+  .api-card h3 { font-size: 17px; }
+  .api-stack { grid-column: 1 / -1; font-size: 13px; }
+}
 .skills img, .blocks { width: 46px; height: 46px; flex: none; }
 .blocks { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 2px; }
 .blocks i { background: #6953ef; border-radius: 5px; }
