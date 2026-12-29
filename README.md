@@ -1,1 +1,83 @@
-# ProjectB
+# ProjectB · 前端开发工程师作品集
+
+这个网站记录了我的十年前端开发经历，重点介绍腾讯游戏《手工星球》项目、前端架构改造、工程化建设和 ChatGPT 辅助研发。访客可以在页面里切换资讯栏目、排查模拟的玩家反馈，也可以操作数据表格、动态图表和 3D 分层模型。
+
+![手工星球项目宣传横幅](assets/sg-banner.jpg)
+
+## 从哪里开始
+
+打开首页后，顶部导航可直达「关于我」「技术能力」「项目经历」和「项目资料」。以下路径都以网站根目录为起点，适合在本地预览或 GitHub Pages 上访问。
+
+| 页面路径 | 可以体验的内容 |
+| --- | --- |
+| `index.html#about` | 阅读个人介绍，移动指针体验卡片倾斜和光影变化 |
+| `index.html#skills` | 从九张技术卡片进入对应的实践详情 |
+| `index.html#work` | 查看《手工星球》和沐春芽的项目经历 |
+| `index.html#library` | 切换新闻、公告和活动，体验资讯卡片和分页器 |
+| `index.html#resources` | 前往官网、爆料站、TapTap 和哔哩哔哩游戏中心 |
+| `index.html#operations` | 在模拟运营后台中查看账号、角色、封禁、游戏邮件和 UGC 记录 |
+
+## 项目经历
+
+### 《手工星球》 · 腾讯游戏 · 2018–2026
+
+八年间，我参与了《手工星球》的前端开发，包括微信小程序和内部运营后台。作品集从玩家和运营人员两个视角展示项目。
+
+- **玩家端**：首页轮播收录游戏宣传图、介绍视频入口和原创插画。微信小程序详情页结合游戏公开资料介绍项目背景。
+- **爆料站 UI 组件库**：把分类导航、资讯卡片和分页器组合在一起。示例精选 12 条公开资讯，按新闻、公告、活动分组，每页显示两条。切换栏目会回到第一页。
+- **运营后台**：用虚构数据模拟五个业务模块。可以从账号「星野」开始，比较「云帆」和「海盐」所在的区服，再打开游戏邮件，查看建造挑战奖励发给了哪个角色、附件是否已领取。
+
+### 沐春芽 · 广州食为天信息技术有限公司 · 2017–2018
+
+参与儿童营养健康平台的前端开发，工作涉及业务页面搭建、交互实现和日常维护。
+
+## 技术实践
+
+| 主题 | 详情页 | 主要内容 |
+| --- | --- | --- |
+| 架构与工程化 | `skills.html#architecture` | 用资讯模块说明 React、Module Federation 的模块边界、渐进迁移和 CI/CD 发布检查 |
+| AI 辅助研发 | `skills.html#ai` | 结合 ChatGPT 和内部 RAG 业务知识库，从复现分页问题到设计回归用例 |
+| Vue | `skills.html#vue` | 使用响应式状态和计算属性同步栏目、页码与列表 |
+| React | `skills.html#react` | 通过父组件协调导航、列表与分页器的数据流 |
+| UI 组件库 | `skills.html#library` | 查看组件输入、事件与响应式布局，并跳转至交互演示 |
+| 微信小程序 | `skills.html#mini` | 《手工星球》小程序开发经历与游戏背景 |
+| 数据表格 | `skills.html#tables` | 按角色名搜索、选择区服、切换等级排序 |
+| 2D 交互 | `skills.html#charts` | 切换地图和建筑投稿数据，选择日期查看当日数量 |
+| 3D 交互 | `skills.html#scene` | 拖动或用方向键旋转模型，调整层间距，重置视角 |
+
+## 本地运行
+
+站点使用原生 HTML、CSS 和 JavaScript，无需安装项目依赖或执行构建。可直接用浏览器打开 `index.html`，也可以在安装了 Python 3 的电脑上运行本地静态服务器。
+
+```bash
+git clone https://github.com/makejun168/ProjectB.git
+cd ProjectB
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+打开 [本地首页](http://127.0.0.1:8000/) 或 [3D 交互示例](http://127.0.0.1:8000/skills.html#scene)。按 Ctrl+C 停止服务器。腾讯视频和外部资料链接需要网络连接。
+
+## 代码结构
+
+| 文件 | 职责 |
+| --- | --- |
+| `index.html`、`styles.css` | 首页内容、项目卡片、弹窗及响应式布局 |
+| `portfolio.js` | 滚动导航高亮、个人介绍卡片的指针交互和减少动态效果适配 |
+| `banner.js` | 轮播切换、视频弹窗和关闭后的播放清理 |
+| `news.js` | 本地资讯分类、分页和按钮状态 |
+| `operations.js` | 运营模块、模拟记录和详情联动 |
+| `skills.html`、`skills.css`、`skills.js` | 技术详情页、URL 片段导航、表格、动态图表和 CSS 3D 模型 |
+| `assets/`、`assets/news/` | 本地配图、技术图标、游戏素材及资讯封面 |
+
+## 维护和发布
+
+- 新增技术主题时，在首页添加指向 `skills.html#主题名` 的卡片，在详情页添加对应的导航链接和同名 `data-topic` 内容区。
+- 更新资讯时，修改 `index.html` 中的资讯卡片，并核对分类、日期、图片路径和原文链接。后台演示使用本地记录，不连接生产系统。
+- 发布前检查手机和桌面布局，确认栏目切换、分页边界、弹窗关闭、详情页直达链接以及键盘操作正常。
+- GitHub Pages 可从分支根目录发布。确保发布目录包含两个 HTML 页面、所有样式与脚本，以及完整的 `assets/`。站内资源使用相对路径，支持仓库子路径 `/ProjectB/`。
+
+## 资料来源与许可
+
+游戏资料来自[《手工星球》官网](https://sgxq.qq.com/)、[官方爆料站](https://sgxq.qq.com/web202206/news.html)及 [TapTap 游戏页](https://www.taptap.cn/app/85859)。运营演示参考了 [Roblox 封禁管理](https://create.roblox.com/docs/production/bans)、[Unity 游戏邮件](https://docs.unity.com/zh-cn/services/solutions/in-game-mailbox)和 [PlayFab UGC 审核](https://learn.microsoft.com/en-us/gaming/playfab/economy-monetization/economy-v2/ugc/moderation)的公开文档。
+
+项目代码采用 [MIT 许可证](LICENSE)。游戏宣传素材、商标、第三方图标和视频的权利归各自权利人所有。
