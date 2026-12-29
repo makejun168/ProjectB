@@ -8,9 +8,11 @@
   <link rel="stylesheet" href="styles.css">
   <script src="banner.js" defer></script>
   <script src="news.js" defer></script>
+  <script src="portfolio.js" defer></script>
+  <script src="operations.js" defer></script>
 </head>
-<body>
-  <header class="wrap" id="top">
+<body id="top">
+  <header class="site-header">
     <a class="brand" href="#top"><span aria-hidden="true">&lt;/&gt;</span> 前端作品集</a>
     <nav aria-label="站内导航">
       <a href="#about">关于我</a>
@@ -29,7 +31,7 @@
         <div class="intro">
           <p class="eyebrow" lang="en">Frontend Engineer</p>
           <h1 id="hero-title">前端开发工程师<span>.</span></h1>
-          <p>我有十年前端开发经验，使用 Vue 和 React，<br>独立开发了一套 UI 组件库。</p>
+          <p>十年前端开发经验，专注大型项目架构改造、<br>前端工程化与 AI 辅助研发。</p>
           <a class="button" href="#work">查看项目经历 <span aria-hidden="true">↘</span></a>
           <button class="watch" type="button" aria-haspopup="dialog"><span aria-hidden="true">▶</span> 观看介绍视频</button>
         </div>
@@ -52,37 +54,65 @@
     </dialog>
     <section class="wrap profile" id="about" aria-labelledby="profile-title">
       <h2 id="profile-title">个人介绍</h2>
-      <p class="summary">我有十年前端开发经验，擅长前端基础设施建设和大型存量项目的架构改造，能够承担技术负责人的职责。</p>
+      <p class="summary">我擅长改造大型存量项目，也能承担技术负责人的职责。在腾讯游戏《手工星球》项目的八年里，我主要负责前端开发。除了写代码，我也负责项目排期和跨团队协作，把业务中反复遇到的问题整理成工具和开发规范。</p>
       <div class="profile-details">
-        <div>
-          <h3>架构改造与工程化</h3>
-          <p>我主导了大型存量项目的架构改造，推动基于 React 和 Module Federation 的前端体系落地。我还独立开发了 UI 组件库，搭建了完整的 CI/CD 流水线。</p>
-        </div>
-        <div>
-          <h3>AI 辅助研发</h3>
-          <p>我搭建了基于检索增强生成（RAG）的内部业务知识库，并在生产环境中将 AI 编码融入日常研发流程，形成从编码到反馈的闭环。<strong>AI 编码覆盖率达到 90% 以上</strong>，缩短了业务交付周期。</p>
-        </div>
-        <div>
-          <h3>业务开发与团队协作</h3>
-          <p>我擅长小程序开发、项目排期管理和跨团队协作。我会从业务中的实际问题入手，开发配套工具、制定研发规范，提升团队整体研发效率。</p>
-        </div>
+        <a href="skills.html#architecture">
+          <img src="assets/architecture.jpg" alt="" loading="lazy">
+          <div>
+            <h3>架构改造与工程化</h3>
+            <p>我主导了 React 与 Module Federation 前端体系的落地，独立开发 UI 组件库，搭建了从代码提交到发布的 CI/CD 流水线。</p>
+            <span>查看架构实践 →</span>
+          </div>
+        </a>
+        <a href="skills.html#ai">
+          <img src="assets/knowledge.jpg" alt="" loading="lazy">
+          <div>
+            <h3>ChatGPT 辅助研发</h3>
+            <p>ChatGPT 是我日常使用最多的 AI 工具。我搭建了内部 RAG 业务知识库，将 AI 编码融入生产研发流程，<strong>AI 编码覆盖率达到 90% 以上</strong>，缩短了业务交付周期。</p>
+            <span>查看业务开发示例 →</span>
+          </div>
+        </a>
       </div>
     </section>
     <section class="wrap" id="skills">
       <h2>技术能力</h2>
       <div class="skills">
-        <article>
+        <a href="skills.html#vue">
           <img src="assets/vue.svg" alt="">
-          <div><h3>Vue</h3><p>响应式页面与组件开发</p></div>
-        </article>
-        <article>
+          <div><h3>Vue</h3><p>响应式状态与页面交互</p></div>
+        </a>
+        <a href="skills.html#react">
           <img src="assets/react.svg" alt="">
-          <div><h3>React</h3><p>交互界面与组件开发</p></div>
-        </article>
-        <article>
+          <div><h3>React</h3><p>组件边界与数据流</p></div>
+        </a>
+        <a href="skills.html#library">
           <div class="blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <div><h3><a class="library-link" href="#library">UI 组件库 ↘</a></h3><p>独立设计与开发一套可复用组件</p></div>
-        </article>
+          <div><h3>UI 组件库</h3><p>分类导航、资讯卡片与分页</p></div>
+        </a>
+        <a href="skills.html#architecture">
+          <img class="skill-art" src="assets/architecture.jpg" alt="">
+          <div><h3>架构与工程化</h3><p>Module Federation 与 CI/CD</p></div>
+        </a>
+        <a href="skills.html#ai">
+          <img class="skill-art" src="assets/knowledge.jpg" alt="">
+          <div><h3>AI 辅助研发</h3><p>ChatGPT 与 RAG 业务知识库</p></div>
+        </a>
+        <a href="skills.html#mini">
+          <img class="skill-art" src="assets/sg-256-256.png" alt="">
+          <div><h3>微信小程序</h3><p>腾讯游戏 · 手工星球</p></div>
+        </a>
+        <a href="skills.html#tables">
+          <span class="demo-icon grid-icon" aria-hidden="true"></span>
+          <div><h3>数据表格</h3><p>多条件筛选与数据排序</p></div>
+        </a>
+        <a href="skills.html#charts">
+          <span class="demo-icon chart-icon" aria-hidden="true"></span>
+          <div><h3>2D 交互</h3><p>动态图表与数据联动</p></div>
+        </a>
+        <a href="skills.html#scene">
+          <span class="demo-icon scene-icon" aria-hidden="true"></span>
+          <div><h3>3D 交互</h3><p>空间变换与分层动画</p></div>
+        </a>
       </div>
     </section>
     <section class="wrap" id="work">
@@ -94,7 +124,7 @@
           <p class="role">腾讯游戏 · 前端开发工程师</p>
         </div>
         <span class="period">2018 — 2026 · 8 年</span>
-        <p class="description">我在《手工星球》项目中负责了八年的前端开发。这是一款多人在线沙盒游戏，玩家可以和好友一起探索星球、建造家园，还能用编辑器创作自己的小游戏。</p>
+        <p class="description">我在《手工星球》项目中负责了八年的前端开发，参与了<a class="mini-link" href="skills.html#mini">微信小程序</a>和<a class="mini-link" href="#operations">游戏运营后台</a>的开发。这是一款多人在线沙盒游戏，玩家可以和好友一起探索星球、建造家园，还能用编辑器创作自己的小游戏。</p>
       </article>
       <article class="project">
         <span class="sprout-mark" aria-hidden="true">沐</span>
@@ -200,13 +230,42 @@
       </article>
     </section>
     <section class="wrap" id="resources">
-      <h2>项目资料</h2>
+      <h2>《手工星球》项目资料</h2>
       <div class="links">
         <a class="official" href="https://sgxq.qq.com/">手工星球官网 <span>↗</span><p>腾讯游戏官方主页</p></a>
         <a class="maps" href="https://sgxq.qq.com/web202206/news.html">官方爆料站 <span>↗</span><p>新闻、公告与活动</p></a>
         <a class="build" href="https://www.taptap.cn/app/85859/topic?os=android">TapTap 官方社区 <span>↗</span><p>玩家攻略与同人创作</p></a>
         <a class="battle" href="https://www.biligame.com/detail/?id=103251">哔哩哔哩游戏中心 <span>↗</span><p>游戏介绍与社区点评</p></a>
       </div>
+      <article id="operations" aria-labelledby="ops-title">
+        <div class="ops-intro">
+          <h3 id="ops-title">手工星球 · 游戏运营后台</h3>
+          <p>我参与了《手工星球》内部运营后台的前端开发，涉及账号与角色管理、封禁处理、游戏邮件和 UGC 内容审核。以“没有收到活动奖励”为例，先确认玩家使用的角色，再核对邮件的发放范围和附件领取状态，就能区分发错区服和奖励尚未领取两种情况。</p>
+        </div>
+        <div class="ops-console">
+          <div class="ops-bar"><strong>运营工作台</strong><span>交互示例 · 虚构数据</span></div>
+          <div class="ops-body">
+            <div class="ops-menu" role="group" aria-label="后台业务模块">
+              <button type="button" aria-pressed="true">账号管理</button>
+              <button type="button" aria-pressed="false">角色管理</button>
+              <button type="button" aria-pressed="false">封禁管理</button>
+              <button type="button" aria-pressed="false">游戏邮件</button>
+              <button type="button" aria-pressed="false">UGC 审核</button>
+            </div>
+            <div class="ops-content">
+              <h4></h4>
+              <p class="ops-note"></p>
+              <div class="ops-records" role="group" aria-label="示例记录"></div>
+              <div class="ops-detail" role="status"></div>
+            </div>
+          </div>
+        </div>
+        <p class="ops-sources">演示流程参考
+          <a href="https://create.roblox.com/docs/production/bans" target="_blank" rel="noopener">Roblox 封禁管理 ↗</a>
+          <a href="https://docs.unity.com/zh-cn/services/solutions/in-game-mailbox" target="_blank" rel="noopener">Unity 游戏邮件 ↗</a>
+          <a href="https://learn.microsoft.com/en-us/gaming/playfab/economy-monetization/economy-v2/ugc/moderation" target="_blank" rel="noopener">PlayFab 内容审核 ↗</a>
+        </p>
+      </article>
     </section>
   </main>
   <footer class="wrap"><span>前端作品集</span><a href="#top">返回顶部 ↑</a></footer>
