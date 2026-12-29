@@ -1,5 +1,7 @@
 # ProjectB · 前端开发工程师作品集
 
+[访问在线作品集](https://makejun168.github.io/ProjectB/) · [技术实践](https://makejun168.github.io/ProjectB/skills.html#architecture) · [运营后台演示](https://makejun168.github.io/ProjectB/#operations)
+
 这个网站记录了我的十年前端开发经历，重点介绍腾讯游戏《手工星球》项目、前端架构改造、工程化建设和 ChatGPT 辅助研发。访客可以在页面里切换资讯栏目、排查模拟的玩家反馈，也可以操作数据表格、动态图表和 3D 分层模型。
 
 ![手工星球项目宣传横幅](assets/sg-banner.jpg)
@@ -74,7 +76,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 - 新增技术主题时，在首页添加指向 `skills.html#主题名` 的卡片，在详情页添加对应的导航链接和同名 `data-topic` 内容区。
 - 更新资讯时，修改 `index.html` 中的资讯卡片，并核对分类、日期、图片路径和原文链接。后台演示使用本地记录，不连接生产系统。
 - 发布前检查手机和桌面布局，确认栏目切换、分页边界、弹窗关闭、详情页直达链接以及键盘操作正常。
-- GitHub Pages 可从分支根目录发布。确保发布目录包含两个 HTML 页面、所有样式与脚本，以及完整的 `assets/`。站内资源使用相对路径，支持仓库子路径 `/ProjectB/`。
+- 本项目使用 `main` 管理源码，GitHub Pages 从 `gh-pages` 根目录发布。完成本地提交后，可用 `git push --atomic origin main:main main:gh-pages` 同步两个分支。可在 [Actions](https://github.com/makejun168/ProjectB/actions) 查看构建结果。
 
 ## 资料来源与许可
 
