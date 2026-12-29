@@ -18,6 +18,7 @@ function openTopic() {
   title.tabIndex = -1;
   title.focus({ preventScroll: true });
   window.scrollTo(0, 0);
+  showVisualization(topic);
 }
 
 window.addEventListener('hashchange', openTopic);
@@ -50,37 +51,6 @@ function setupTable(panel) {
     renderRows();
   });
   renderRows();
-}
-
-function setupChart(panel) {
-  const series = { 地图: [21, 38, 26, 55, 45, 68, 63], 建筑: [32, 21, 49, 40, 61, 52, 75] };
-  const category = panel.querySelector('select');
-  const chart = panel.querySelector('.chart');
-  let selected = 0;
-  const days = Array.from('一二三四五六日', (label, index) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = '周' + label;
-    button.addEventListener('click', () => {
-      selected = index;
-      renderChart();
-    });
-    chart.append(button);
-    return button;
-  });
-
-  function renderChart() {
-    const counts = series[category.value];
-    days.forEach((button, index) => {
-      button.style.setProperty('--bar', counts[index] / 80 * 100 + '%');
-      button.setAttribute('aria-label', button.textContent + '，' + counts[index] + ' 件');
-      button.setAttribute('aria-pressed', index === selected);
-    });
-    panel.querySelector('output').textContent =
-      days[selected].textContent + ' · ' + category.value + '投稿 ' + counts[selected] + ' 件';
-  }
-  category.addEventListener('change', renderChart);
-  renderChart();
 }
 
 function setupScene(panel) {
@@ -129,5 +99,4 @@ function setupScene(panel) {
 }
 
 setupTable(document.querySelector('[data-topic="tables"]'));
-setupChart(document.querySelector('[data-topic="charts"]'));
-setupScene(document.querySelector('[data-topic="scene"]'));
+setupScene(document.querySelector('[data-topic="scene"] .lab'));

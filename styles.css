@@ -63,7 +63,7 @@ button:hover { background: white; color: var(--ink); }
 section.wrap { margin-top: 52px; scroll-margin-top: 24px; }
 h2 { font-size: 28px; margin-bottom: 22px; }
 .summary { max-width: 960px; font-size: 17px; color: var(--muted); line-height: 1.9; }
-.profile-details { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 26px; }
+.profile-details { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 22px; margin-top: 26px; }
 .profile-details a {
   display: flex;
   flex-direction: column;
@@ -71,12 +71,12 @@ h2 { font-size: 28px; margin-bottom: 22px; }
   background: #f2f5ff;
   overflow: hidden;
 }
-.profile-details a:last-child { background: #edf9f5; }
-.profile-details img { width: 100%; aspect-ratio: 2.3; object-fit: cover; }
-.profile-details a > div { display: flex; flex: 1; flex-direction: column; padding: 25px; }
+.profile-details a:nth-child(2) { background: #edf9f5; }
+.profile-details img, .island-card .island-view { width: 100%; aspect-ratio: 1.62; object-fit: cover; }
+.profile-details a > div:not(.island-view) { display: flex; flex: 1; flex-direction: column; padding: 25px; }
 .profile-details p { margin: 12px 0 20px; color: #414e68; line-height: 1.8; }
 .profile-details span { margin-top: auto; color: var(--blue); font-weight: 650; }
-.profile-details a:last-child :is(span, strong) { color: #006956; }
+.profile-details a:nth-child(2) :is(span, strong) { color: #006956; }
 .skills a, .profile-details a { transition: box-shadow .2s, border-color .2s; }
 .skills a:hover, .profile-details a:hover { box-shadow: 0 8px 32px #21357a18; border-color: #a4afff; }
 .skills a::after { content: "↗"; margin-left: auto; color: var(--blue); }
@@ -361,4 +361,30 @@ body#top :is(section.wrap, #library, #operations) { scroll-margin-top: 98px; }
   .site-header { gap: 9px; padding-block: 10px; }
   .site-header nav a { font-size: 14px; padding: 8px 6px; letter-spacing: 0; }
   body#top :is(section.wrap, #library, #operations) { scroll-margin-top: 122px; }
+}
+
+/* Real-time island preview and the illustration used while WebGL starts. */
+.island-view { position: relative; background: #1837ef url(assets/planet.jpg) center / cover; }
+.island-view.ready { background: radial-gradient(ellipse at 50% 26%, #427cff, #203beb 60%, #1825b9); }
+.island-view canvas { display: block; position: absolute; inset: 0; }
+.island-card .island-view { pointer-events: none; }
+.profile-details .island-card { background: #f3f1ff; }
+.island-card span { color: #5739c9; }
+.profile-details a::before { z-index: 1; }
+.profile-details a > div:not(.island-view) { padding: clamp(18px, 2vw, 26px); }
+.profile-details h3 { font-size: clamp(19px, 1.65vw, 22px); }
+.profile-details p { font-size: 15px; line-height: 1.85; }
+.profile-details span { font-size: 15px; }
+.skills a::after { font-size: 19px; color: #62709a; }
+.skills a:hover::after { color: var(--blue); }
+.skills h3 { font-size: 20px; }
+.skills a { background: linear-gradient(130deg,#fff 55%,#f7f9ff); }
+section.wrap > h2 { display: flex; align-items: center; gap: 12px; letter-spacing: -.02em; }
+section.wrap > h2::before { content: ""; width: 5px; height: .9em; border-radius: 4px; background: linear-gradient(#8199ff,#3344ed); }
+.site-header nav a { transition: color .2s,background .2s; }
+.button { box-shadow: 0 6px 22px #263ce44a; }
+@media (min-width: 701px) and (max-width: 920px) {
+  .profile-details { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .profile-details .island-card { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+  .island-card .island-view { height: 100%; aspect-ratio: auto; }
 }

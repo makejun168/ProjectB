@@ -2,7 +2,7 @@
 
 [访问在线作品集](https://makejun168.github.io/ProjectB/) · [技术实践](https://makejun168.github.io/ProjectB/skills.html#architecture) · [运营后台演示](https://makejun168.github.io/ProjectB/#operations)
 
-这个网站记录了我的十年前端开发经历，重点介绍腾讯游戏《手工星球》项目、前端架构改造、工程化建设和 ChatGPT 辅助研发。访客可以在页面里切换资讯栏目、排查模拟的玩家反馈，也可以操作数据表格、动态图表和 3D 分层模型。
+这个网站记录了我的十年前端开发经历，重点介绍腾讯游戏《手工星球》项目、前端架构改造、工程化建设和 ChatGPT 辅助研发。访客可以在页面里切换资讯栏目、排查模拟的玩家反馈，也可以操作数据表格、ECharts 图表和 Three.js 星球浮岛。
 
 ![手工星球项目宣传横幅](assets/sg-banner.jpg)
 
@@ -12,7 +12,7 @@
 
 | 页面路径 | 可以体验的内容 |
 | --- | --- |
-| `index.html#about` | 阅读个人介绍，移动指针体验卡片倾斜和光影变化 |
+| `index.html#about` | 阅读个人介绍，移动指针体验光影和浮岛视角变化，点击第三张卡片进入 3D 场景 |
 | `index.html#skills` | 从九张技术卡片进入对应的实践详情 |
 | `index.html#work` | 查看《手工星球》和沐春芽的项目经历 |
 | `index.html#library` | 切换新闻、公告和活动，体验资讯卡片和分页器 |
@@ -44,8 +44,14 @@
 | UI 组件库 | `skills.html#library` | 查看组件输入、事件与响应式布局，并跳转至交互演示 |
 | 微信小程序 | `skills.html#mini` | 《手工星球》小程序开发经历与游戏背景 |
 | 数据表格 | `skills.html#tables` | 按角色名搜索、选择区服、切换等级排序 |
-| 2D 交互 | `skills.html#charts` | 切换地图和建筑投稿数据，选择日期查看当日数量 |
-| 3D 交互 | `skills.html#scene` | 拖动或用方向键旋转模型，调整层间距，重置视角 |
+| 2D 交互 | `skills.html#charts` | 用 ECharts 对比 7、14、30 天内地图和建筑投稿，切换趋势线和柱状图 |
+| 3D 交互 | `skills.html#scene` | 探索 Three.js 浮岛、切换昼夜，使用 ECharts GL 分析一周创作时段，并拆解 CSS 3D 模型 |
+
+## 交互式可视化
+
+- [星球浮岛](https://makejun168.github.io/ProjectB/skills.html#scene) 将主题插画重建为体素场景。拖动旋转、滚轮或双指缩放，也可以聚焦场景后使用方向键和加减键。低层岩石、树木和小屋使用实例化方块绘制，切换昼夜后环境光和窗灯同步变化。
+- [玩家创作趋势](https://makejun168.github.io/ProjectB/skills.html#charts) 和浮岛下方的分时图共用模拟数据。2D 视图按天汇总，3D 视图将最后一周拆为每天 8 个时段。切换到平面热力图可比较被前排柱子遮挡的值。
+- 场景与图表按需加载。无 WebGL 时，浮岛回退到原始插画，时段图回退到二维热力图。
 
 ## 本地运行
 
@@ -69,6 +75,9 @@ python3 -m http.server 8000 --bind 127.0.0.1
 | `news.js` | 本地资讯分类、分页和按钮状态 |
 | `operations.js` | 运营模块、模拟记录和详情联动 |
 | `skills.html`、`skills.css`、`skills.js` | 技术详情页、URL 片段导航、表格、动态图表和 CSS 3D 模型 |
+| `island.js` | 浮岛建模、光照、镜头和触控操作 |
+| `visuals.js` | 图表加载、共享模拟数据、统计和交互联动 |
+| `vendor/` | 本地托管的 ECharts 5.6.0、ECharts GL 2.0.9、Three.js 0.160.0 及各自许可证 |
 | `assets/`、`assets/news/` | 本地配图、技术图标、游戏素材及资讯封面 |
 
 ## 维护和发布

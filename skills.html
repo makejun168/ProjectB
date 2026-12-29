@@ -6,6 +6,8 @@
   <title>技术实践 · 前端作品集</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="skills.css">
+  <script src="island.js" defer></script>
+  <script src="visuals.js" defer></script>
   <script src="skills.js" defer></script>
 </head>
 <body>
@@ -158,19 +160,88 @@ function selectCategory(category) {
       </div>
       <a class="next-topic" href="index.html#operations">查看游戏运营后台 →</a>
     </article>
-    <article data-topic="charts" hidden>
-      <h1>2D 交互</h1>
-      <p>用柱状图查看一周内的玩家创作趋势。选择日期可查看当日数据，切换作品类型可比较地图和建筑的投稿量。图表使用模拟数据。</p>
-      <div class="lab">
-        <label>作品类型 <select><option>地图</option><option>建筑</option></select></label>
-        <div class="chart" role="group" aria-label="每日投稿量"></div>
+    <article data-topic="charts" class="visual" hidden>
+      <div class="dashboard">
+        <div class="dash-heading">
+          <div>
+            <small>Apache ECharts · 2D 交互 · 模拟数据</small>
+            <h1>玩家创作趋势</h1>
+          </div>
+          <div class="switches" role="group" aria-label="统计周期">
+            <button type="button" data-days="7">7 天</button>
+            <button type="button" data-days="14" aria-pressed="true">14 天</button>
+            <button type="button" data-days="30">30 天</button>
+          </div>
+        </div>
+        <div class="metrics"></div>
+        <div class="dash-tools">
+          <div class="legend" role="group" aria-label="显示投稿类型">
+            <button type="button" aria-pressed="true">地图</button>
+            <button type="button" aria-pressed="true">建筑</button>
+          </div>
+          <div class="switches" role="group" aria-label="图表类型">
+            <button type="button" aria-pressed="true">趋势线</button>
+            <button type="button">柱状图</button>
+          </div>
+        </div>
+        <div class="plot" tabindex="0" role="group" aria-label="每日投稿量，使用左右方向键选择日期"></div>
         <output aria-live="polite"></output>
       </div>
-      <a class="next-topic" href="#scene">体验 3D 交互 →</a>
+      <h2>周末的投稿增长来自哪里？</h2>
+      <p>切换到 7 天视图，点击图例单独查看地图或建筑。趋势线适合观察变化方向，分组柱状图更容易比较同一天两类作品的差距。点击图表或使用左右方向键可以逐日查看件数。</p>
+      <h3>从日期追到时段</h3>
+      <p>统计卡片随时间范围和作品类型同步更新。这里以 6 月 30 日为模拟周期的最后一天，将每天 8 个时段的投稿数相加。浮岛下方的 3D 图表展示了最后一周的分时数据。</p>
+      <a class="next-topic" href="#scene">探索浮岛与 3D 投稿时段 →</a>
     </article>
-    <article data-topic="scene" hidden>
-      <h1>3D 交互</h1>
-      <p>拖动模型或使用方向键旋转视角，调节层间距，观察界面、业务逻辑与数据三层的空间关系。</p>
+    <article data-topic="scene" class="visual" hidden>
+      <div class="island-showcase">
+        <div class="island-copy">
+          <small>Three.js · 实时 3D 交互</small>
+          <h1>星球浮岛</h1>
+          <p>拖动旋转小岛，滚轮或双指缩放。切换到夜晚，看看小屋的灯光和星空。</p>
+          <div class="island-controls">
+            <button type="button" data-action="night" aria-pressed="false">切换夜晚</button>
+            <button type="button" data-action="spin" aria-pressed="false">自动旋转</button>
+            <button type="button" data-action="reset">复位</button>
+          </div>
+        </div>
+        <div class="island-view" tabindex="0" role="group" aria-label="三维浮岛，方向键旋转，加减键缩放"></div>
+      </div>
+      <h2>从平面插画到可探索的浮岛</h2>
+      <p>我把首页浮岛插画里的草地、岩层、树木和蓝顶小屋拆成体素，按高度逐层搭建。绕到背面，可以看到溪流从哪里出发，再沿着岛边落下。</p>
+      <h3>让场景在浏览器里流畅运行</h3>
+      <p>相同的方块通过实例化批量绘制。正交相机保留了插画的等距视角，切换昼夜时同步改变环境光、主光源和窗户亮度。离开画面后，场景暂停绘制。</p>
+      <a class="next-topic" href="#charts">查看 2D 创作趋势 →</a>
+      <div class="dashboard space">
+        <div class="dash-heading">
+          <div>
+            <small>ECharts GL · 3D 交互 · 模拟数据</small>
+            <h2>创作活跃时段</h2>
+          </div>
+          <div class="switches" role="group" aria-label="作品类别">
+            <button type="button" aria-pressed="true">全部</button>
+            <button type="button">地图</button>
+            <button type="button">建筑</button>
+          </div>
+        </div>
+        <div class="metrics"></div>
+        <div class="dash-tools">
+          <span class="scale">低 <i></i> 高</span>
+          <div class="switches" role="group" aria-label="视角">
+            <button type="button" class="flatten">平面热力图</button>
+            <button type="button" class="rotate" aria-pressed="false">自动旋转</button>
+            <button type="button" class="reset">复位</button>
+          </div>
+        </div>
+        <div class="plot" tabindex="0" role="group" aria-label="分时投稿量，左右选择日期，上下选择时段"></div>
+        <output aria-live="polite"></output>
+      </div>
+      <h2>找到一周中最活跃的三个小时</h2>
+      <p>横轴表示 6 月 24 日至 30 日，纵深表示每天 8 个时段。每根柱子汇总 3 小时内的投稿，越高、颜色越亮，投稿越多。拖动旋转、滚轮缩放，点击柱子或使用方向键查看具体数据。</p>
+      <p>如果前排柱子挡住了视线，可以切换到平面热力图。两种视图共用同一份数据。设备无法使用 WebGL 时，默认展示热力图。</p>
+      <a class="next-topic" href="#charts">返回 2D 创作趋势 →</a>
+      <h2>另一种 3D 交互：拆解前端架构</h2>
+      <p>这个模型用 CSS 3D 展示界面、业务与数据层。拖动或使用方向键旋转，调节层间距查看各层关系。</p>
       <div class="lab">
         <div class="viewport" tabindex="0" role="group" aria-label="架构模型，使用方向键旋转">
           <div class="model">
