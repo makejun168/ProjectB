@@ -180,7 +180,7 @@ th { background: #f2f5ff; }
   .plot { height:260px; }
 }
 @media (max-width: 760px) {
-  body > header.wrap { flex-direction: row; min-height: 62px; gap: 4px; padding-block: 10px; }
+  #app > header.wrap { flex-direction: row; min-height: 62px; gap: 4px; padding-block: 10px; }
   header .brand { font-size: 16px; gap: 7px; }
   header.wrap > a:last-child { font-size: 13px; }
   .practice nav { display: grid; grid-template-columns: repeat(2, 1fr); text-align: center; }

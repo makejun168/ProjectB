@@ -56,32 +56,31 @@
 
 ## 本地运行
 
-站点使用原生 HTML、CSS 和 JavaScript，无需安装项目依赖或执行构建。可直接用浏览器打开 `index.html`，也可以在安装了 Python 3 的电脑上运行本地静态服务器。
+项目采用 Vue 3.5.48、单文件组件、Composition API 和 Vite 8 双页面构建。建议使用 Node.js 24。使用 nvm 时可在仓库根目录执行 `nvm use`。开发依赖也包含本地 Node 运行时，供 Git 客户端调用。
 
 ```bash
 git clone https://github.com/makejun168/ProjectB.git
 cd ProjectB
-python3 -m http.server 8000 --bind 127.0.0.1
+npm ci
+npm run dev
 ```
 
-打开 [本地首页](http://127.0.0.1:8000/) 或 [3D 交互示例](http://127.0.0.1:8000/skills.html#scene)。按 Ctrl+C 停止服务器。腾讯视频和外部资料链接需要网络连接。
+打开终端显示的地址，默认是 [首页](http://localhost:5173/) 和 [浮岛](http://localhost:5173/skills.html#scene)。执行 `npm run build` 后可用 `npm run preview` 预览 `dist/`。请通过 HTTP 访问，腾讯视频和外部资料链接需要网络。
 
 ## 代码结构
 
-| 文件 | 职责 |
+| 目录或文件 | 职责 |
 | --- | --- |
-| `index.html`、`styles.css` | 首页内容、项目卡片、弹窗及响应式布局 |
-| `portfolio.js` | 滚动导航高亮、个人介绍卡片的指针交互和减少动态效果适配 |
-| `banner.js` | 轮播切换、视频弹窗和关闭后的播放清理 |
-| `news.js` | 本地资讯分类、分页和按钮状态 |
-| `operations.js` | 运营模块、模拟记录和详情联动 |
-| `skills.html`、`skills.css`、`skills.js` | 技术详情页、URL 片段导航、表格、动态图表和 CSS 3D 模型 |
-| `players.js`、`players.css` | 游戏角色模拟数据、AG Grid 配置、筛选统计与 CSV 导出 |
-| `dependencies.js` | 按需加载第三方脚本，复用加载请求，失败后允许重试 |
-| `island.js` | 浮岛建模、光照、镜头和触控操作 |
-| `visuals.js` | 图表加载、共享模拟数据、统计和交互联动 |
-| `vendor/` | 本地托管的 AG Grid Community 37.0.0（含中文语言包）、ECharts 5.6.0、ECharts GL 2.0.9、Three.js 0.160.0 及各自许可证 |
-| `assets/`、`assets/news/` | 本地配图、技术图标、游戏素材及资讯封面 |
+| `home.entry.html`、`skills.entry.html` | HTML 源模板，分别加载 `src/home.js` 和 `src/skills.js` |
+| `src/home/` | 首页导航、轮播与视频、个人介绍、技术卡片、资讯组件和运营后台 |
+| `src/skills/Skills.vue` | 根据 URL 片段切换十个技术主题，缓存角色管理表格 |
+| `src/skills/PlayerTable.vue` | 按需加载 AG Grid Vue 3，联动过滤、统计、跨页选择与 CSV 导出 |
+| `src/skills/Trends.vue`、`TimeChart.vue` | 趋势、柱图和热力图，复用 useChart 管理加载、尺寸和销毁 |
+| `src/shared/` | 首页预览与详情页共用浮岛组件、Three.js 建模和镜头控制 |
+| `src/data/` | 资讯、运营案例、角色与创作趋势模拟数据 |
+| `src/styles/`、`assets/` | 页面样式、本地图片与图标 |
+| `scripts/pages.mjs` | 同步与校验根目录发布文件 |
+| `bundle/` | Vite 生成的按需加载模块、样式与第三方许可证，保留的原始声明位于 `vendor/` |
 
 ## 数据表格
 
@@ -89,7 +88,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ## 发布前自检
 
-网站运行无需构建。自动测试需要 Node.js、npm 和本机 Google Chrome。新克隆的工作区运行以下命令安装测试依赖并启用本仓库的 Git 钩子。
+测试会先构建生产版本，并启动本地预览服务器。自动测试需要 Node.js、npm 和本机 Google Chrome。新克隆的工作区运行以下命令安装测试依赖并启用本仓库的 Git 钩子。
 
 ```bash
 npm ci
@@ -103,9 +102,10 @@ git config --local core.hooksPath .githooks
 
 ## 维护和发布
 
-- 新增技术主题时，在首页添加指向 `skills.html#主题名` 的卡片，在详情页添加对应的导航链接和同名 `data-topic` 内容区。
-- 更新资讯时，修改 `index.html` 中的资讯卡片，并核对分类、日期、图片路径和原文链接。后台演示使用本地记录，不连接生产系统。
+- 新增技术主题时，在 `src/home/SkillCards.vue` 添加指向 `skills.html#主题名` 的卡片，在 `src/skills/Skills.vue` 的 topics 中注册对应的组件，并设置同名 `data-topic`。
+- 更新资讯时，修改 `src/data/news.json`，并核对分类、日期、图片路径和原文链接。后台演示使用本地记录，不连接生产系统。
 - 发布前检查手机和桌面布局，确认栏目切换、分页边界、弹窗关闭、详情页直达链接以及键盘操作正常。
+- 执行 `npm run pages` 更新根目录下的 `index.html`、`skills.html` 和 `bundle/`。将生成文件与源码一起提交。推送钩子会重新构建，逐个比对发布文件并执行浏览器测试。
 - 本项目使用 `main` 管理源码，GitHub Pages 从 `gh-pages` 根目录发布。完成本地提交后，可用 `git push --atomic origin main:main main:gh-pages` 同步两个分支。可在 [Actions](https://github.com/makejun168/ProjectB/actions) 查看构建结果。
 
 ## 资料来源与许可

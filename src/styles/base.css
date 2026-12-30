@@ -135,10 +135,10 @@ h3 { font-size: 22px; }
   grid-auto-rows: 1fr;
   gap: 18px;
 }
-.official { --image: url(assets/sg-index_bg.jpg); }
-.maps { --image: url(assets/maps.jpg); }
-.build { --image: url(assets/build.jpg); }
-.battle { --image: url(assets/battle.jpg); }
+.official { --image: url(/assets/sg-index_bg.jpg); }
+.maps { --image: url(/assets/maps.jpg); }
+.build { --image: url(/assets/build.jpg); }
+.battle { --image: url(/assets/battle.jpg); }
 .links a {
   background: linear-gradient(transparent 30%, #060b24eb 82%), var(--image) center top / cover;
   color: white;
@@ -384,7 +384,7 @@ body#top :is(section.wrap, #library, #operations) { scroll-margin-top: 98px; }
 }
 
 /* Real-time island preview and the illustration used while WebGL starts. */
-.island-view { position: relative; background: #1837ef url(assets/planet.jpg) center / cover; }
+.island-view { position: relative; background: #1837ef url(/assets/planet.jpg) center / cover; }
 .island-view.ready { background: radial-gradient(ellipse at 50% 26%, #427cff, #203beb 60%, #1825b9); }
 .island-view canvas { display: block; position: absolute; inset: 0; }
 .island-card .island-view { pointer-events: none; }

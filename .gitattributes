@@ -1,2 +1,1 @@
-# Preserve upstream minified bundles, including spaces inside template literals.
-vendor/**/*.min.js -diff -text
+bundle/** -diff -text

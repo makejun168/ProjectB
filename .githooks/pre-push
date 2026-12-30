@@ -12,6 +12,9 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   esac
 done
 if [ "${check:-}" = yes ]; then
-  runtime=$(git config --local --get projectb.nodePath || command -v node)
-  "$runtime" tests/preflight.cjs
+  runtime=node_modules/.bin/node
+  if [ ! -x "$runtime" ]; then
+    runtime=$(git config --local --get projectb.nodePath || command -v node)
+  fi
+  "$runtime" scripts/pages.mjs
 fi

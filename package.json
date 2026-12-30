@@ -1,10 +1,27 @@
 {
   "name": "projectb-portfolio",
   "private": true,
+  "type": "module",
   "scripts": {
-    "test": "node tests/preflight.cjs"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "npm run build && node tests/preflight.cjs",
+    "pages": "node scripts/pages.mjs --sync"
+  },
+  "dependencies": {
+    "@ag-grid-community/locale": "37.0.0",
+    "ag-grid-community": "37.0.0",
+    "ag-grid-vue3": "37.0.0",
+    "echarts": "5.6.0",
+    "echarts-gl": "2.0.9",
+    "three": "0.160.0",
+    "vue": "3.5.48"
   },
   "devDependencies": {
-    "playwright-core": "1.44.1"
+    "@vitejs/plugin-vue": "6.1.2",
+    "node": "24.24.0",
+    "playwright-core": "1.44.1",
+    "vite": "8.4.6"
   }
 }
