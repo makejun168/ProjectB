@@ -179,20 +179,6 @@ function spatialView(panel, chart, hasGL) {
   render();
 }
 
-const libraries = new Map();
-function loadChartLibrary(name) {
-  if (!libraries.has(name)) {
-    libraries.set(name,new Promise((resolve,reject) => {
-      const script = document.createElement('script');
-      script.src = 'vendor/' + name + '/' + name + '.min.js';
-      script.onload = resolve;
-      script.onerror = reject;
-      document.head.append(script);
-    }));
-  }
-  return libraries.get(name);
-}
-
 let currentDashboard;
 function showVisualization(topic) {
   currentDashboard?.disconnect();
@@ -205,14 +191,14 @@ function showVisualization(topic) {
   const observer = new IntersectionObserver(async ([entry]) => {
     if (!entry.isIntersecting || chart) return;
     try {
-      await loadChartLibrary('echarts');
+      await loadScript('vendor/echarts/echarts.min.js');
       let gl = false;
       if (spatial) {
         const probe = document.createElement('canvas').getContext('webgl');
         gl = Boolean(probe);
         probe?.getExtension('WEBGL_lose_context')?.loseContext();
         if (gl) {
-          try { await loadChartLibrary('echarts-gl'); }
+          try { await loadScript('vendor/echarts-gl/echarts-gl.min.js'); }
           catch { gl = false; }
         }
       }

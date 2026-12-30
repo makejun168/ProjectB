@@ -243,13 +243,8 @@ const islandView = document.querySelector('.island-view');
 const islandLoader = new IntersectionObserver(([entry]) => {
   if (!entry.isIntersecting) return;
   islandLoader.disconnect();
-  const script = document.createElement('script');
-  script.src = 'vendor/three/three.min.js';
-  script.onload = () => {
-    try { buildIsland(islandView); }
-    catch { islandView.closest('.island-showcase')?.classList.add('static-preview'); }
-  };
-  script.onerror = () => islandView.closest('.island-showcase')?.classList.add('static-preview');
-  document.head.append(script);
+  loadScript('vendor/three/three.min.js')
+    .then(() => buildIsland(islandView))
+    .catch(() => islandView.closest('.island-showcase')?.classList.add('static-preview'));
 }, {rootMargin: '250px'});
 islandLoader.observe(islandView);

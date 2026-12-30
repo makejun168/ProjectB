@@ -1,0 +1,10 @@
+{
+  "name": "projectb-portfolio",
+  "private": true,
+  "scripts": {
+    "test": "node tests/preflight.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.44.1"
+  }
+}

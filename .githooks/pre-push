@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/main|refs/heads/gh-pages)
+      if [ "$local_sha" != "$(git rev-parse HEAD)" ] || ! git diff --quiet "$local_sha" --; then
+        echo '发布前请核对待推送版本与工作区差异，以便测试实际发布的内容。' >&2
+        exit 1
+      fi
+      check=yes
+      ;;
+  esac
+done
+if [ "${check:-}" = yes ]; then
+  runtime=$(git config --local --get projectb.nodePath || command -v node)
+  "$runtime" tests/preflight.cjs
+fi

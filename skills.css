@@ -37,7 +37,6 @@ th { background: #f2f5ff; }
 }
 .practice article > h1 { font-size: clamp(28px, 4vw, 42px); outline: none; }
 .lab { margin-top: 24px; padding: clamp(14px, 3vw, 26px); background: #f4f6ff; border-radius: 20px; }
-.lab table { background: white; }
 .lab :is(button, select, input) {
   width: auto;
   height: auto;
@@ -50,9 +49,9 @@ th { background: #f2f5ff; }
   accent-color: var(--blue);
 }
 .lab input { max-width: 150px; vertical-align: middle; }
+.practice button:not(.ag-button) { cursor: pointer; }
 .lab button:hover { color: var(--blue); }
 .filters { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
-.lab output { display: block; color: #273ebc; font-weight: 650; }
 .viewport {
   display: grid;
   place-items: center;

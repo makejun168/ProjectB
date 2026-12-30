@@ -1,0 +1,99 @@
+.practice .players > :not(.cover) { width: 100%; }
+.roster-heading, .roster-tools, .roster-pages, .roster-pages div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.roster-heading { justify-content: space-between; }
+.roster-heading h1 { font-size: clamp(26px, 3vw, 36px); margin: 0; outline: none; }
+.practice .roster-heading p, .practice .roster-help { font-size: 14px; color: var(--muted); }
+.roster-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin: 22px 0; }
+.roster-stats div {
+  background: linear-gradient(120deg, hsl(var(--tone, 230) 94% 96%), white);
+  border: 1px solid hsl(var(--tone, 230) 60% 91%);
+  border-radius: 15px;
+  padding: 16px 22px;
+}
+.roster-stats div:nth-child(2) { --tone: 165; }
+.roster-stats div:nth-child(3) { --tone: 265; }
+.roster-stats div:nth-child(4) { --tone: 203; }
+.roster-stats dt { font-size: 14px; color: #485878; }
+.roster-stats dd { margin: 6px 0 0; font-size: 29px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.roster-panel { border: 1px solid var(--line); box-shadow: 0 12px 34px #2433720a; border-radius: 18px; }
+.roster-tools, .roster-pages { padding: 16px; font-size: 14px; }
+.roster-tools { border-bottom: 1px solid var(--line); }
+.players :is(.roster-tools,.roster-pages,.roster-heading) :is(button,select,summary,input[type=search]) {
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  border: 1px solid #d8dfee;
+  border-radius: 9px;
+  padding: 0 12px;
+  height: 38px;
+  line-height: 36px;
+  width: auto;
+  cursor: pointer;
+}
+.players .roster-heading button.export { background: var(--blue); color: white; font-size: 14px; border: none; padding: 0 18px; }
+.players .roster-heading button.export:hover { background: #273dc2; }
+.players button:disabled { opacity: .44; cursor: default; }
+.players .roster-tools input[type=search] { cursor: text; flex: 1; min-width: 145px; max-width: 320px; }
+.columns { position: relative; margin-left: auto; }
+.columns div {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  top: 42px;
+  border-radius: 12px;
+  padding: 8px;
+  background: white;
+  box-shadow: 0 8px 30px #13265b30;
+  width: 148px;
+}
+.columns label { display: flex; align-items: center; gap: 6px; padding: 8px; cursor: pointer; }
+.columns label:hover { background: #f1f5ff; }
+.columns input { accent-color: var(--blue); }
+.roster-pages { border-top: 1px solid var(--line); color: var(--muted); }
+.roster-pages output { margin-right: auto; }
+.roster-pages span { min-width: 48px; text-align: center; }
+.identity { display: grid; grid-template-columns: 34px auto; column-gap: 10px; align-content: center; line-height: 19px; height: 100%; font-weight: 600; }
+.identity span {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  height: 34px;
+  border-radius: 12px;
+  background: hsl(var(--hue) 85% 94%);
+  color: hsl(var(--hue) 65% 30%);
+}
+.identity small { color: #66738c; font-weight: 400; }
+.player-status { background: #e5f8ee; color: #107450; border-radius: 16px; padding: 4px 10px; font-size: 13px; }
+.player-status::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin-right: 6px; }
+.player-status[data-status=离线] { background: #eff2f7; color: #52617c; }
+.player-status[data-status=受限] { background: #fff0eb; color: #ae3a20; }
+.work-count { display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
+.work-count::after {
+  content: "";
+  margin-left: auto;
+  width: 58%;
+  height: 6px;
+  background: linear-gradient(90deg, #5169fa var(--progress), #e7edfb var(--progress));
+  border-radius: 6px;
+}
+.practice .roster-help { margin-top: 16px; }
+@media (max-width: 700px) {
+  .roster-stats { grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0; }
+  .roster-stats div { padding: 10px 14px; }
+  .roster-stats dd { font-size: 23px; }
+  .roster-tools, .roster-pages { padding: 12px; gap: 8px; }
+  .roster-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .players .roster-tools input[type=search] { grid-column: 1; max-width: none; min-width: 0; width: 100%; }
+  .columns { grid-row: 1; grid-column: 2; }
+  .roster-tools select { min-width: 0; }
+  .roster-tools button[type=reset] { grid-column: 1 / -1; }
+  .roster-tools select { flex: 1; }
+  .roster-pages output { width: 100%; }
+  .roster-pages div { margin-left: auto; }
+}

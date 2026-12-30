@@ -44,7 +44,7 @@
 | React | `skills.html#react` | 通过父组件协调导航、列表与分页器的数据流 |
 | UI 组件库 | `skills.html#library` | 查看组件输入、事件与响应式布局，并跳转至交互演示 |
 | 微信小程序 | `skills.html#mini` | 《手工星球》小程序开发经历与游戏背景 |
-| 数据表格 | `skills.html#tables` | 按角色名搜索、选择区服、切换等级排序 |
+| 数据表格 | `skills.html#tables` | AG Grid 角色管理，支持搜索、组合筛选、列设置、跨页多选和 CSV 导出 |
 | 2D 交互 | `skills.html#charts` | 用 ECharts 对比 7、14、30 天内地图和建筑投稿，切换趋势线和柱状图 |
 | 3D 交互 | `skills.html#scene` | 探索 Three.js 浮岛、切换昼夜，使用 ECharts GL 分析一周创作时段，并拆解 CSS 3D 模型 |
 
@@ -76,10 +76,30 @@ python3 -m http.server 8000 --bind 127.0.0.1
 | `news.js` | 本地资讯分类、分页和按钮状态 |
 | `operations.js` | 运营模块、模拟记录和详情联动 |
 | `skills.html`、`skills.css`、`skills.js` | 技术详情页、URL 片段导航、表格、动态图表和 CSS 3D 模型 |
+| `players.js`、`players.css` | 游戏角色模拟数据、AG Grid 配置、筛选统计与 CSV 导出 |
+| `dependencies.js` | 按需加载第三方脚本，复用加载请求，失败后允许重试 |
 | `island.js` | 浮岛建模、光照、镜头和触控操作 |
 | `visuals.js` | 图表加载、共享模拟数据、统计和交互联动 |
-| `vendor/` | 本地托管的 ECharts 5.6.0、ECharts GL 2.0.9、Three.js 0.160.0 及各自许可证 |
+| `vendor/` | 本地托管的 AG Grid Community 37.0.0（含中文语言包）、ECharts 5.6.0、ECharts GL 2.0.9、Three.js 0.160.0 及各自许可证 |
 | `assets/`、`assets/news/` | 本地配图、技术图标、游戏素材及资讯封面 |
+
+## 数据表格
+
+[游戏角色管理](https://makejun168.github.io/ProjectB/skills.html#tables) 使用 [AG Grid Community](https://www.ag-grid.com/javascript-data-grid/) 展示 64 条模拟记录。可组合角色名或 ID、区服、状态和列筛选器，统计卡片汇总全部匹配结果。按住 Shift 点击多个列名进行组合排序。勾选记录后，CSV 只导出所选行，默认导出所有匹配行。筛选条件变更会清空选择并返回第一页。
+
+## 发布前自检
+
+网站运行无需构建。自动测试需要 Node.js、npm 和本机 Google Chrome。新克隆的工作区运行以下命令安装测试依赖并启用本仓库的 Git 钩子。
+
+```bash
+npm ci
+npm test
+git config --local core.hooksPath .githooks
+```
+
+推送到 `main` 或 `gh-pages` 时，`.githooks/pre-push` 会核对待发布版本并执行自检。若桌面 Git 客户端找不到 Node.js，可在仓库目录运行 `git config --local projectb.nodePath "$(command -v node)"`。更换 Node.js 路径后需更新此项。
+
+自检覆盖脚本语法、站内链接、轮播与弹窗、资讯分页、后台记录、技术主题、表格、CSV 内容、图表、浮岛和多尺寸布局。视频测试使用本地模拟响应，验证播放入口和弹窗清理。外部视频服务的实际播放依赖网络和平台状态。
 
 ## 维护和发布
 

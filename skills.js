@@ -19,39 +19,11 @@ function openTopic() {
   title.focus({ preventScroll: true });
   window.scrollTo(0, 0);
   showVisualization(topic);
+  if (topic.dataset.topic === 'tables') openPlayerGrid(topic);
 }
 
 window.addEventListener('hashchange', openTopic);
 openTopic();
-
-function setupTable(panel) {
-  const search = panel.querySelector('input');
-  const server = panel.querySelector('select');
-  const sort = panel.querySelector('button');
-  const body = panel.querySelector('tbody');
-  const rows = [...body.rows];
-  let order = 1;
-
-  function renderRows() {
-    const matches = rows.filter(row =>
-      row.cells[0].textContent.includes(search.value.trim()) &&
-      (!server.selectedIndex || row.cells[1].textContent === server.value)
-    );
-    matches.sort((a, b) => order * (a.cells[2].textContent - b.cells[2].textContent));
-    body.replaceChildren(...matches);
-    panel.querySelector('output').textContent = matches.length ? matches.length + ' 个角色' : '没有匹配的角色';
-  }
-
-  search.addEventListener('input', renderRows);
-  server.addEventListener('change', renderRows);
-  sort.addEventListener('click', () => {
-    order *= -1;
-    sort.parentElement.setAttribute('aria-sort', order === 1 ? 'ascending' : 'descending');
-    sort.textContent = order === 1 ? '等级 ↑' : '等级 ↓';
-    renderRows();
-  });
-  renderRows();
-}
 
 function setupScene(panel) {
   const viewport = panel.querySelector('.viewport');
@@ -98,5 +70,4 @@ function setupScene(panel) {
   renderScene();
 }
 
-setupTable(document.querySelector('[data-topic="tables"]'));
 setupScene(document.querySelector('[data-topic="scene"] .lab'));
